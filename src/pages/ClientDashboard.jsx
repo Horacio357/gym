@@ -196,8 +196,8 @@ export default function ClientDashboard() {
                 </div>
                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
                   <div>
-                    <h2 className="text-2xl font-black text-white tracking-widest uppercase drop-shadow-md">Gana 10 Puntos por Amigo</h2>
-                    <p className="text-orange-200 text-sm font-bold mt-2 max-w-md">
+                    <h2 className="text-xl md:text-2xl font-black text-white tracking-wider md:tracking-widest uppercase drop-shadow-md">Gana 10 Puntos por Amigo</h2>
+                    <p className="text-orange-200 text-xs md:text-sm font-bold mt-2 max-w-md">
                       Comparte tu código con un amigo. Si se registra y adquiere un ticket o suscripción, ¡ambos reciben 10 puntos (XP) para canjear por meses gratis!
                     </p>
                   </div>
@@ -222,7 +222,7 @@ export default function ClientDashboard() {
               </div>
 
               <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-lg text-white font-black uppercase tracking-widest flex items-center gap-2">
+                <h2 className="text-base md:text-lg text-white font-black uppercase tracking-wider md:tracking-widest flex items-center gap-2">
                   <Ticket className="text-[#C85A17]" /> Golden Tickets
                 </h2>
                 <span className="text-xs font-bold uppercase text-gray-500">2 Disponibles</span>
@@ -236,8 +236,8 @@ export default function ClientDashboard() {
                       <div className="absolute -right-4 -bottom-4 w-8 h-8 bg-concrete-card rounded-full border-l-2 border-t-2 border-[#C85A17]"></div>
                       
                       <p className="text-gray-400 font-black tracking-widest uppercase text-[10px] mb-2">{ticket.author}</p>
-                      <h2 className="text-4xl font-black text-white drop-shadow-md tracking-tighter mb-1">{ticket.discount}</h2>
-                      <h3 className="text-sm text-[#C85A17] font-bold uppercase tracking-wider">{ticket.title}</h3>
+                      <h2 className="text-3xl md:text-4xl font-black text-white drop-shadow-md tracking-tighter mb-1">{ticket.discount}</h2>
+                      <h3 className="text-xs md:text-sm text-[#C85A17] font-bold uppercase tracking-wider">{ticket.title}</h3>
                     </div>
                     <div className="bg-[#1a1a1a] p-4 flex flex-col items-center justify-center relative group-hover:bg-[#C85A17] transition-colors">
                       <div className="absolute -left-4 -top-4 w-8 h-8 bg-concrete-card rounded-full border-r-2 border-b-2 border-[#C85A17]"></div>
@@ -278,8 +278,8 @@ export default function ClientDashboard() {
               <div className="bg-[#111] border border-[#222] p-8 shadow-xl">
                 <div className="text-center mb-10">
                   <Trophy size={48} className="text-[#C85A17] mx-auto mb-4" />
-                  <h2 className="text-3xl text-white font-black uppercase tracking-widest mb-2">Top 10 Global</h2>
-                  <p className="text-gray-400 text-sm max-w-2xl mx-auto">
+                  <h2 className="text-2xl md:text-3xl text-white font-black uppercase tracking-wider md:tracking-widest mb-2">Top 10 Global</h2>
+                  <p className="text-gray-400 text-xs md:text-sm max-w-2xl mx-auto">
                     El ranking se calcula promediando tus marcas (PRs) en los 5 ejercicios principales: Sentadilla, Press Banca, Peso Muerto, Dominadas y Paralelas. ¡Sube tus marcas en "Mi Perfil" para escalar posiciones!
                   </p>
                 </div>
@@ -295,8 +295,13 @@ export default function ClientDashboard() {
                         <div className="absolute inset-0 bg-gradient-to-r from-[#C85A17]/10 to-transparent pointer-events-none" />
                       )}
                       
-                      <div className="flex items-center gap-6 relative z-10">
-                        <div className={`text-2xl font-black italic ${index === 0 ? 'text-yellow-500 text-4xl' : index === 1 ? 'text-gray-300 text-3xl' : index === 2 ? 'text-orange-700 text-3xl' : 'text-gray-600'}`}>
+                      <div className="flex items-center gap-4 relative z-10">
+                        <div className={`font-black italic text-center shrink-0 w-8 md:w-10 ${
+                          index === 0 ? 'text-yellow-500 text-3xl md:text-4xl' : 
+                          index === 1 ? 'text-gray-300 text-2xl md:text-3xl' : 
+                          index === 2 ? 'text-orange-700 text-2xl md:text-3xl' : 
+                          'text-gray-600 text-xl'
+                        }`}>
                           #{athlete.rank}
                         </div>
                         <div className="relative">

@@ -82,9 +82,9 @@ const roleConfig = {
 };
 
 const pageVariants = {
-  initial: { opacity: 0, scale: 0.96, filter: 'blur(8px)' },
-  animate: { opacity: 1, scale: 1, filter: 'blur(0px)', transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-  exit: { opacity: 0, scale: 1.04, filter: 'blur(8px)', transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
+  initial: { opacity: 0, scale: 0.98 },
+  animate: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+  exit: { opacity: 0, scale: 1.01, transition: { duration: 0.25, ease: 'easeIn' } }
 };
 
 export default function Dashboard() {

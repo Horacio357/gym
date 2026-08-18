@@ -75,21 +75,21 @@ const towerVariants = {
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1
+      staggerChildren: 0.04,
+      delayChildren: 0.02
     }
   }
 };
 
 const blockVariants = {
-  hidden: { opacity: 0, x: -30, scale: 0.95 },
-  show: { opacity: 1, x: 0, scale: 1, transition: { type: 'spring', stiffness: 200, damping: 20 } }
+  hidden: { opacity: 0, y: 15 },
+  show: { opacity: 1, y: 0, transition: { type: 'tween', duration: 0.25, ease: 'easeOut' } }
 };
 
 const pageVariants = {
-  initial: { opacity: 0, scale: 0.96, filter: 'blur(8px)' },
-  animate: { opacity: 1, scale: 1, filter: 'blur(0px)', transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-  exit: { opacity: 0, scale: 1.04, filter: 'blur(8px)', transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
+  initial: { opacity: 0, scale: 0.98 },
+  animate: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: 'easeOut' } },
+  exit: { opacity: 0, scale: 1.01, transition: { duration: 0.25, ease: 'easeIn' } }
 };
 
 export default function Explorer() {

@@ -5,10 +5,12 @@
   --color-dark-1: #1e1e1e;
   --color-dark-2: #2a2a2a;
   --color-terracotta: #C85A17;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   body {
+    font-family: var(--font-sans);
     background-color: var(--color-asphalt);
     background-image: url('/concrete_texture.jpg');
     background-size: cover;

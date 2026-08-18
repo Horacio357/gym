@@ -31,51 +31,51 @@ export default function ChallengeMatchAnimation({ onComplete, themeColor1 = '#ef
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black overflow-hidden"
         >
-          {/* Warning Strobes */}
+          {/* Warning Strobes - Optimized infinite animation */}
           <motion.div 
-            animate={{ opacity: [0, 0.5, 0] }}
-            transition={{ repeat: Infinity, duration: 0.5 }}
+            animate={{ opacity: [0, 0.4, 0] }}
+            transition={{ repeat: Infinity, duration: 0.6, ease: "linear" }}
             className="absolute inset-0 mix-blend-overlay"
             style={{ backgroundColor: themeColor1 }}
           />
 
           {stage === 0 && (
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
+              initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="font-black text-6xl md:text-8xl tracking-[0.2em] italic text-center"
-              style={{ color: themeColor1 }}
+              className="font-black text-4xl sm:text-6xl md:text-8xl tracking-[0.15em] sm:tracking-[0.2em] italic text-center px-4"
+              style={{ color: themeColor1, textShadow: `0 0 20px ${themeColor1}80` }}
             >
               WARNING
             </motion.div>
           )}
 
           {stage === 1 && (
-            <div className="relative flex items-center justify-center">
-              {/* Background text sliding */}
+            <div className="relative flex items-center justify-center w-full px-4">
+              {/* Background text sliding - Smaller font on mobile to avoid layout calculations overhead */}
               <motion.div
-                initial={{ x: '-100%' }}
-                animate={{ x: '100%' }}
-                transition={{ duration: 2, ease: "linear" }}
-                className="absolute text-zinc-900 text-[15rem] font-black whitespace-nowrap opacity-50 z-0"
+                initial={{ x: '-60%' }}
+                animate={{ x: '60%' }}
+                transition={{ duration: 2.2, ease: "linear" }}
+                className="absolute text-zinc-900 text-[6rem] sm:text-[10rem] md:text-[15rem] font-black whitespace-nowrap opacity-30 z-0 pointer-events-none select-none"
               >
-                VS VS VS VS VS VS
+                VS VS VS VS VS
               </motion.div>
 
               <motion.div
-                initial={{ scale: 3, opacity: 0, rotate: -10 }}
-                animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                transition={{ type: "spring", bounce: 0.5, duration: 0.8 }}
+                initial={{ scale: 1.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 120, damping: 15 }}
                 className="z-10 flex flex-col items-center"
               >
-                <div className="flex items-center justify-center gap-4 mb-4" style={{ color: themeColor2 }}>
-                  <Swords className="w-16 h-16 animate-pulse" />
+                <div className="flex items-center justify-center gap-4 mb-3 sm:mb-4" style={{ color: themeColor2 }}>
+                  <Swords className="w-12 h-12 sm:w-16 h-16 animate-pulse" />
                 </div>
                 <h1 
-                  className="text-transparent bg-clip-text text-7xl md:text-9xl font-black italic text-center"
+                  className="text-transparent bg-clip-text text-5xl sm:text-7xl md:text-9xl font-black italic text-center leading-none"
                   style={{ 
                     backgroundImage: `linear-gradient(to bottom right, ${themeColor1}, ${themeColor2})`,
-                    filter: `drop-shadow(0 0 30px ${themeColor1}80)`
+                    textShadow: `0 2px 15px rgba(0,0,0,0.8)`
                   }}
                 >
                   NEW<br />CHALLENGE
