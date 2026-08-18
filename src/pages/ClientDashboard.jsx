@@ -41,9 +41,49 @@ export default function ClientDashboard() {
   const [showChallengeCard, setShowChallengeCard] = useState(false);
   const [currentChallenge, setCurrentChallenge] = useState(null);
 
-  // Referidos
+  // Referidos y Puntos de Experiencia (XP)
   const [copied, setCopied] = useState(false);
   const referralCode = "JONATHAN_123";
+  const [userPoints, setUserPoints] = useState(150); // Demo points balance
+  const [redeemSuccess, setRedeemSuccess] = useState(null);
+  const [tickets, setTickets] = useState([
+    { id: 1, title: 'PASE MENSUAL', discount: '20% OFF', code: 'PROMO20', author: 'Overall Center Gym', color: '#C85A17' },
+    { id: 2, title: 'WHEY PROTEIN', discount: '10% OFF', code: 'WHEY10', author: 'Suples Tucumán', color: '#8b0000' },
+  ]);
+
+  const REWARDS = [
+    { id: 'steel', points: 50, title: '10% Descuento Pase', desc: '10% de descuento en pase mensual en cualquier gym', tier: 'Acero 🛡️', type: 'DESCUENTO', value: '10% OFF' },
+    { id: 'silver', points: 100, title: '25% Descuento Pase / Pase Libre', desc: '25% de descuento en pase mensual o pase diario libre', tier: 'Plata 🥈', type: 'PASE LIBRE', value: '25% OFF' },
+    { id: 'gold', points: 200, title: '50% Descuento / Suplemento', desc: '50% de descuento en pase mensual o suplemento gratis', tier: 'Oro 🥇', type: 'SUPLEMENTO', value: '50% OFF' },
+    { id: 'diamond', points: 400, title: '1 Mes Gratis Completo', desc: '1 mes gratis de membresía en cualquier gym adherido', tier: 'Diamante 💎', type: 'MES GRATIS', value: '100% OFF' },
+  ];
+
+  const getRankInfo = (points) => {
+    if (points >= 400) return { name: 'Diamante 💎', min: 400, max: 1000, next: null, color: 'text-cyan-400', border: 'border-cyan-500' };
+    if (points >= 200) return { name: 'Oro 🥇', min: 200, max: 400, next: 400, color: 'text-yellow-500', border: 'border-yellow-500' };
+    if (points >= 100) return { name: 'Plata 🥈', min: 100, max: 200, next: 200, color: 'text-gray-300', border: 'border-gray-400' };
+    if (points >= 50) return { name: 'Acero 🛡️', min: 50, max: 100, next: 100, color: 'text-orange-500', border: 'border-orange-500' };
+    return { name: 'Iniciado 🏋️', min: 0, max: 50, next: 50, color: 'text-gray-500', border: 'border-gray-600' };
+  };
+
+  const handleRedeem = (reward) => {
+    if (userPoints < reward.points) return;
+    setUserPoints(prev => prev - reward.points);
+    const randomCode = reward.id.toUpperCase() + '-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    
+    const newTicket = {
+      id: Date.now(),
+      title: reward.type,
+      discount: reward.value,
+      code: randomCode,
+      author: 'Premio (' + reward.tier + ')',
+      color: reward.points >= 200 ? '#C85A17' : '#8b0000'
+    };
+
+    setTickets(prev => [newTicket, ...prev]);
+    setRedeemSuccess(`¡Canje exitoso! Canjeaste ${reward.points} puntos por "${reward.title}".`);
+    setTimeout(() => setRedeemSuccess(null), 4000);
+  };
 
   const fileInputRefs = [useRef(null), useRef(null), useRef(null)];
   const videoInputRef = useRef(null);
@@ -221,6 +261,112 @@ export default function ClientDashboard() {
                 </div>
               </div>
 
+              {/* SECCIÓN EN VIVO DE PROGRESO DE PUNTOS Y RANGOS */}
+              <div className="mb-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                {/* Panel de Puntos y Nivel */}
+                <div className="lg:col-span-1 bg-[#111] border border-[#222] p-6 rounded-2xl flex flex-col justify-between shadow-xl relative overflow-hidden">
+                  <div>
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-[10px] text-gray-500 uppercase font-black tracking-widest">Mi Balance de XP</span>
+                      <span className={`text-xs font-black uppercase px-2 py-0.5 border rounded-full ${getRankInfo(userPoints).color} ${getRankInfo(userPoints).border}`}>
+                        {getRankInfo(userPoints).name}
+                      </span>
+                    </div>
+                    
+                    <div className="text-5xl font-black text-white tracking-tighter mb-2">
+                      {userPoints} <span className="text-lg text-[#C85A17]">XP</span>
+                    </div>
+                    
+                    <p className="text-gray-400 text-xs font-semibold leading-relaxed">
+                      Sumá puntos completando desafíos o recomendando amigos. ¡Alcanzá el Rango Diamante para entrenar gratis!
+                    </p>
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div className="mt-6">
+                    {getRankInfo(userPoints).next ? (
+                      <>
+                        <div className="flex justify-between text-[10px] uppercase font-bold text-gray-500 mb-1">
+                          <span>Siguiente Rango</span>
+                          <span>{userPoints} / {getRankInfo(userPoints).next} XP</span>
+                        </div>
+                        <div className="w-full bg-[#222] h-2 rounded-full overflow-hidden">
+                          <motion.div 
+                            className="bg-[#C85A17] h-full rounded-full" 
+                            initial={{ width: 0 }}
+                            animate={{ width: `${Math.min(100, (userPoints / getRankInfo(userPoints).next) * 100)}%` }}
+                            transition={{ duration: 0.8 }}
+                          />
+                        </div>
+                        <p className="text-[10px] text-[#C85A17] font-bold mt-2">
+                          Te faltan {getRankInfo(userPoints).next - userPoints} XP para subir de nivel.
+                        </p>
+                      </>
+                    ) : (
+                      <div className="text-[10px] text-cyan-400 font-bold uppercase tracking-widest text-center py-2 border border-cyan-500/30 bg-cyan-950/20 rounded-lg">
+                        🏆 ¡NIVEL MÁXIMO ALCANZADO!
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Catálogo de Premios y Canjes */}
+                <div className="lg:col-span-2 bg-[#111] border border-[#222] p-6 rounded-2xl shadow-xl">
+                  <h3 className="text-white font-black uppercase tracking-wider text-xs mb-4 flex items-center gap-2">
+                    <Trophy className="text-[#C85A17]" size={16} /> Recompensas Disponibles
+                  </h3>
+
+                  {redeemSuccess && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: -10 }} 
+                      animate={{ opacity: 1, y: 0 }} 
+                      className="mb-4 bg-green-950/80 border border-green-500 text-green-300 p-3 rounded-lg text-xs font-bold"
+                    >
+                      {redeemSuccess}
+                    </motion.div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {REWARDS.map((reward) => {
+                      const isUnlocked = userPoints >= reward.points;
+                      return (
+                        <div 
+                          key={reward.id} 
+                          className={`p-4 rounded-xl border flex flex-col justify-between transition-all ${
+                            isUnlocked 
+                              ? 'bg-black border-[#C85A17]/30 hover:border-[#C85A17]' 
+                              : 'bg-black/40 border-[#222] opacity-50'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-[9px] text-[#C85A17] font-black uppercase tracking-widest">{reward.tier}</span>
+                              <span className="text-xs font-black text-white">{reward.points} XP</span>
+                            </div>
+                            <h4 className="text-sm font-black text-white uppercase tracking-tight">{reward.title}</h4>
+                            <p className="text-gray-500 text-[10px] font-bold mt-1 leading-relaxed">{reward.desc}</p>
+                          </div>
+                          
+                          <button
+                            disabled={!isUnlocked}
+                            onClick={() => handleRedeem(reward)}
+                            className={`mt-4 w-full py-2 text-[10px] font-black uppercase tracking-widest rounded transition-colors ${
+                              isUnlocked
+                                ? 'bg-[#C85A17] hover:bg-white hover:text-black text-white cursor-pointer'
+                                : 'bg-[#222] text-gray-600 cursor-not-allowed'
+                            }`}
+                          >
+                            {isUnlocked ? 'Canjear Premio' : 'XP Insuficiente'}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+              </div>
+
               <div className="mb-6 flex items-center justify-between">
                 <h2 className="text-base md:text-lg text-white font-black uppercase tracking-wider md:tracking-widest flex items-center gap-2">
                   <Ticket className="text-[#C85A17]" /> Golden Tickets
@@ -229,7 +375,7 @@ export default function ClientDashboard() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {mockTickets.map((ticket) => (
+                {tickets.map((ticket) => (
                   <div key={ticket.id} className="relative w-full bg-[#121212] border-2 border-[#C85A17] rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(200,90,23,0.2)] hover:shadow-[0_10px_40px_rgba(200,90,23,0.4)] transition-shadow cursor-pointer group">
                     <div className="p-6 text-center border-b-2 border-dashed border-[#333] relative">
                       <div className="absolute -left-4 -bottom-4 w-8 h-8 bg-concrete-card rounded-full border-r-2 border-t-2 border-[#C85A17]"></div>
