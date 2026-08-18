@@ -226,7 +226,7 @@ export default function MainLayout() {
       <footer className="bg-black py-8 text-center border-t border-[#222]">
         <div className="max-w-4xl mx-auto px-6 mb-6">
           <p className="text-[10px] text-gray-600 uppercase tracking-widest leading-relaxed font-bold">
-            Aviso legal: La información, herramientas digitales y contenidos proporcionados en esta plataforma tienen fines puramente informativos y educativos. No constituyen, ni pretenden sustituir, el consejo, diagnóstico o tratamiento médico profesional. Siempre consulte a un médico, nutricionista certificado o profesional de la salud cualificado antes de comenzar cualquier dieta, programa de entrenamiento o utilizar suplementos deportivos.
+            Aviso legal: La información, herramientas digitales y contenidos de esta plataforma tienen fines informativos y de entretenimiento. No sustituyen el consejo médico profesional. GymWeb no se responsabiliza por lesiones, afectaciones de salud o consecuencias del rendimiento físico en los desafíos p2p; cada usuario participa bajo su propio riesgo y responsabilidad. Nuestra plataforma es únicamente un nexo de vinculación para acercar a entusiastas del fitness y ofrece herramientas digitales de personalización de tarjetas para masificar los eventos. No asumimos responsabilidad alguna por encuentros presenciales, acuerdos o relaciones personales surgidas entre usuarios a través de la app.
           </p>
         </div>
         <p className="text-xs text-gray-500 uppercase tracking-widest">
